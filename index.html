@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FlashMind – AI Flashcard Generator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <header>
+    <div class="logo">⚡ FlashMind</div>
+    <div class="tagline">Paste text. Get flashcards. Learn faster.</div>
+  </header>
+
+  <main>
+    <!-- INPUT SECTION -->
+    <section class="input-section" id="inputSection">
+      <div class="input-card">
+        <label for="topicInput">Your Topic or Text</label>
+        <textarea id="topicInput" placeholder="Paste any text, topic, or concept here...&#10;&#10;e.g. 'The French Revolution' or paste a paragraph from your notes." rows="6"></textarea>
+
+        <div class="input-footer">
+          <div class="count-selector">
+            <span>Generate</span>
+            <div class="count-btns">
+              <button class="count-btn active" data-count="5">5</button>
+              <button class="count-btn" data-count="8">8</button>
+              <button class="count-btn" data-count="10">10</button>
+            </div>
+            <span>cards</span>
+          </div>
+
+          <div class="api-wrap">
+            <input type="password" id="apiKey" placeholder="Gemini API Key" />
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" class="get-key-link">Get free key ↗</a>
+          </div>
+        </div>
+
+        <button class="generate-btn" id="generateBtn" onclick="generateFlashcards()">
+          <span class="btn-text">Generate Flashcards</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- LOADING -->
+    <section class="loading-section hidden" id="loadingSection">
+      <div class="loader-wrap">
+        <div class="loader-ring"></div>
+        <div class="loader-text">Generating your flashcards<span class="dots"></span></div>
+      </div>
+    </section>
+
+    <!-- CARDS SECTION -->
+    <section class="cards-section hidden" id="cardsSection">
+      <div class="cards-header">
+        <div class="cards-meta">
+          <span id="cardCounter">Card 1 / 5</span>
+          <span class="topic-label" id="topicLabel"></span>
+        </div>
+        <div class="cards-actions">
+          <button class="action-btn" onclick="resetAll()">← New Topic</button>
+          <button class="action-btn accent" onclick="shuffleCards()">⇄ Shuffle</button>
+        </div>
+      </div>
+
+      <!-- Flashcard -->
+      <div class="flashcard-container">
+        <div class="flashcard" id="flashcard" onclick="flipCard()">
+          <div class="card-inner" id="cardInner">
+            <div class="card-front">
+              <div class="card-label">QUESTION</div>
+              <div class="card-text" id="frontText"></div>
+              <div class="flip-hint">Click to reveal answer</div>
+            </div>
+            <div class="card-back">
+              <div class="card-label">ANSWER</div>
+              <div class="card-text" id="backText"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="card-nav">
+        <button class="nav-btn" id="prevBtn" onclick="prevCard()">← Prev</button>
+        <div class="progress-dots" id="progressDots"></div>
+        <button class="nav-btn" id="nextBtn" onclick="nextCard()">Next →</button>
+      </div>
+
+      <!-- All Cards List -->
+      <div class="all-cards-toggle" onclick="toggleAllCards()">
+        <span id="toggleLabel">▼ Show all cards</span>
+      </div>
+      <div class="all-cards-list hidden" id="allCardsList"></div>
+    </section>
+
+    <!-- ERROR -->
+    <div class="error-toast hidden" id="errorToast"></div>
+  </main>
+
+  <footer>
+    <p>Built with Gemini API · <a href="https://github.com" target="_blank">View on GitHub</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
